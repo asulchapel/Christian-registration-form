@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>St. Augustine Chapel | Lira - Household Registration</title>
+<!-- Google Fonts: only Inter for speed -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #fac2f1;
+    color: #0a1c2f;
+    line-height: 1.5;
+  }
+
+  .top-band {
+    background: linear-gradient(115deg, #0a2f44, #124e6b);
+    height: 150px;
+    border-bottom-left-radius: 1.8rem;
+    border-bottom-right-radius: 1.8rem;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.1);
+  }
+
+  .container {
+    max-width: 1000px;
+    margin: -70px auto 50px;
+    background: #ffffff;
+    border-radius: 1.8rem;
+    box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.15);
+  }
+
+  .form-inner {
+    padding: 1.8rem 2rem 2.2rem;
+  }
+
+  .logos {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.6rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid #e4e9f0;
+  }
+
+  .logos img {
+    height: 56px;
+    width: auto;
+    object-fit: contain;
+  }
+
+  .header {
+    text-align: center;
+    margin: 0.3rem 0 1.5rem;
+  }
+
+  .header h1 {
+    font-size: 1.9rem;
+    font-weight: 800;
+    color: #1f4e6e;
+    letter-spacing: -0.3px;
+  }
+
+  .header p {
+    color: #2c6b4f;
+    font-weight: 500;
+    background: #e6f4ea;
+    display: inline-block;
+    padding: 0.2rem 1.2rem;
+    border-radius: 30px;
+    font-size: 0.8rem;
+  }
+
+  .progress-container {
+    margin: 0 0 1.8rem 0;
+    background: #e2e8f0;
+    border-radius: 40px;
+    padding: 3px;
+  }
+
+  .progress-bar {
+    height: 10px;
+    border-radius: 40px;
+    width: 0%;
+    transition: width 0.3s ease-out;
+    background-color: #dc2626;
+  }
+
+  .progress-bar.green {
+    background-color: #10b981;
+  }
+
+  .progress-steps {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: #2c5a74;
+    padding: 0 4px;
+  }
+
+  .step-badge {
+    background: #eef2fa;
+    padding: 4px 12px;
+    border-radius: 40px;
+    transition: all 0.15s;
+    cursor: pointer;
+    font-weight: 600;
+  }
+
+  .step-badge.active-step {
+    background: #1f6e43;
+    color: white;
+  }
+
+  .section {
+    background: #ffffff;
+    border-radius: 1.2rem;
+    margin-bottom: 1.4rem;
+    padding: 1.2rem 1.5rem;
+    border: 1px solid #eef3fc;
+    transition: border 0.15s;
+  }
+
+  .section-title {
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: #1f4e6e;
+    margin-bottom: 1rem;
+    border-left: 4px solid #e6a017;
+    padding-left: 12px;
+  }
+
+  .field-group {
+    margin-bottom: 1rem;
+  }
+
+  label {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    color: #2c5a74;
+    margin-bottom: 0.25rem;
+    text-transform: uppercase;
+  }
+
+  input, select, textarea {
+    width: 100%;
+    padding: 0.7rem 0.9rem;
+    font-size: 0.9rem;
+    font-family: 'Inter', sans-serif;
+    border-radius: 0.9rem;
+    border: 1.5px solid #e2edff;
+    background-color: #fefefe;
+    transition: border 0.15s;
+  }
+
+  input:focus, select:focus, textarea:focus {
+    border-color: #e6a017;
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(230, 160, 23, 0.2);
+  }
+
+  .inline-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .inline-row .field-group {
+    flex: 1;
+    min-width: 130px;
+  }
+
+  .radio-group {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-top: 0.2rem;
+  }
+
+  .radio-group label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-weight: 500;
+    text-transform: none;
+    font-size: 0.85rem;
+    cursor: pointer;
+  }
+
+  .radio-group input[type="radio"] {
+    width: 16px;
+    height: 16px;
+    accent-color: #e6a017;
+  }
+
+  .checkbox-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 0.6rem;
+    margin-top: 0.3rem;
+  }
+
+  .checkbox-grid label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 500;
+    text-transform: none;
+    font-size: 0.85rem;
+    background: #fafcfd;
+    padding: 0.3rem 0.6rem;
+    border-radius: 40px;
+    cursor: pointer;
+  }
+
+  .checkbox-grid input {
+    width: 16px;
+    height: 16px;
+    accent-color: #e6a017;
+  }
+
+  .hidden {
+    display: none;
+  }
+
+  .submit-btn {
+    width: 100%;
+    background: #1f5e4a;
+    border: none;
+    padding: 0.9rem;
+    font-size: 0.95rem;
+    font-weight: 700;
+    font-family: 'Inter', sans-serif;
+    color: white;
+    border-radius: 2rem;
+    cursor: pointer;
+    transition: background 0.2s;
+    margin-top: 0.5rem;
+  }
+
+  .submit-btn:hover {
+    background: #e68a2e;
+  }
+
+  .submit-btn:disabled {
+    background: #9ca3af;
+    cursor: not-allowed;
+  }
+
+  .toast-msg {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%) scale(0.9);
+    background: #1e3a5f;
+    color: white;
+    padding: 10px 22px;
+    border-radius: 50px;
+    font-weight: 500;
+    opacity: 0;
+    transition: opacity 0.2s;
+    pointer-events: none;
+    z-index: 1100;
+    font-size: 0.8rem;
+  }
+
+  .toast-msg.show {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+  }
+
+  @media (max-width: 680px) {
+    .form-inner {
+      padding: 1.2rem;
+    }
+    .section {
+      padding: 1rem;
+    }
+    .checkbox-grid {
+      grid-template-columns: 1fr;
+    }
+    .header h1 {
+      font-size: 1.5rem;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="top-band"></div>
+
+<div class="container">
+  <div class="form-inner">
+    <div class="logos">
+      <img src="asul.png" alt="St. Augustine Chapel" onerror="this.style.opacity='0.5'">
+      <img src="dol.jpg" alt="Diocese of Lango" onerror="this.style.opacity='0.5'">
+    </div>
+
+    <div class="header">
+      <h1>St. Augustine Chapel ASUL</h1>
+      <p>Christian Household Registration · Lango Diocese, Uganda</p>
+    </div>
+
+    <div class="progress-container">
+      <div class="progress-bar" id="formProgressBar"></div>
+      <div class="progress-steps" id="progressSteps">
+        <span class="step-badge" data-step="0">Personal</span>
+        <span class="step-badge" data-step="1">Family</span>
+        <span class="step-badge" data-step="2">Church</span>
+        <span class="step-badge" data-step="3">Services</span>
+        <span class="step-badge" data-step="4">Ministry</span>
+      </div>
+    </div>
+
+    <form id="registrationForm">
+      <div class="section form-section" data-section="0">
+        <div class="section-title">Personal Information</div>
+        <div class="field-group">
+          <label>Full Name *</label>
+          <input type="text" id="fullName" placeholder="e.g., Okello Tom Okullo" required>
+        </div>
+        <div class="inline-row">
+          <div class="field-group"><label>Gender</label><select id="gender"><option>Male</option><option>Female</option><option>Other</option></select></div>
+          <div class="field-group"><label>Date of Birth</label><input type="date" id="dob"></div>
+        </div>
+        <div class="inline-row">
+          <div class="field-group"><label>Phone Number</label><input type="tel" id="phone" placeholder="07XXXXXXXX"></div>
+          <div class="field-group"><label>Alternative Phone</label><input type="tel" id="altPhone" placeholder="Optional"></div>
+        </div>
+        <div class="field-group"><label>Email Address</label><input type="email" id="email" placeholder="example@email.com"></div>
+        
+        <div class="inline-row">
+          <div class="field-group">
+            <label>District of Origin *</label>
+            <select id="districtOrigin" required>
+              <option value="">-- Select District --</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label>Sub-County / Town / City</label>
+            <select id="subCountyTown">
+              <option value="">-- First select district --</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-group">
+          <label>Tribe / Clan</label>
+          <select id="tribe">
+            <option value="">-- Select Tribe --</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label>Residence (Village / Estate / Street)</label>
+          <input id="residence" placeholder="e.g., Adyel, Lira City">
+        </div>
+      </div>
+
+      <div class="section form-section" data-section="1">
+        <div class="section-title">Family & Household</div>
+        <div class="field-group"><label>Marital Status</label><select id="marital"><option>Single</option><option>Married</option><option>Divorced</option><option>Widowed</option></select></div>
+        <div id="spouseSection" class="field-group hidden"><label>Spouse Full Name</label><input id="spouse" placeholder="Name of spouse"></div>
+        <div class="field-group"><label>Household Size (total members)</label><input type="number" id="household" min="1" placeholder="e.g., 5"></div>
+      </div>
+
+      <div class="section form-section" data-section="2">
+        <div class="section-title">Church Life</div>
+        <div class="field-group"><label>Baptized?</label><div class="radio-group"><label><input type="radio" name="baptized" value="Yes"> Yes</label><label><input type="radio" name="baptized" value="No"> No</label><label><input type="radio" name="baptized" value="In progress"> In progress</label></div></div>
+        <div class="field-group"><label>Is St. Augustine your Mother Church?</label><div class="radio-group"><label><input type="radio" name="mother" value="Yes"> Yes</label><label><input type="radio" name="mother" value="No"> No</label></div></div>
+        <div class="field-group"><label>Former Church (if any)</label><input id="former" placeholder="Previous denomination / church"></div>
+      </div>
+
+      <div class="section form-section" data-section="3">
+        <div class="section-title">Services Needed</div>
+        <div class="checkbox-grid">
+          <label><input type="checkbox" name="services" value="Counseling"> Counseling</label>
+          <label><input type="checkbox" name="services" value="Prayer"> Prayer Request</label>
+          <label><input type="checkbox" name="services" value="Bible Study"> Bible Study</label>
+          <label><input type="checkbox" name="services" value="Youth"> Youth Programs</label>
+          <label><input type="checkbox" name="services" value="Marriage Mentorship"> Marriage Mentorship</label>
+          <label><input type="checkbox" name="services" value="Visitation"> Home Visitation</label>
+        </div>
+      </div>
+
+      <div class="section form-section" data-section="4">
+        <div class="section-title">Ministry & Work</div>
+        <div class="field-group"><label>Ministry Interest</label><div class="checkbox-grid">
+          <label><input type="checkbox" name="ministry" value="Choir"> Choir / Worship</label>
+          <label><input type="checkbox" name="ministry" value="Ushering"> Ushering</label>
+          <label><input type="checkbox" name="ministry" value="Media"> Media / Tech</label>
+          <label><input type="checkbox" name="ministry" value="Evangelism"> Evangelism</label>
+          <label><input type="checkbox" name="ministry" value="Children"> Children's Ministry</label>
+          <label><input type="checkbox" name="ministry" value="Preaching"> Preaching/Leading</label>
+        </div></div>
+        <div class="inline-row">
+          <div class="field-group"><label>Occupation</label><input id="occupation" placeholder="e.g., Farmer, Teacher"></div>
+          <div class="field-group"><label>Workplace / Employer</label><input id="workplace" placeholder="Organization"></div>
+        </div>
+        <div class="field-group"><label>Additional Notes / Prayer Requests</label><textarea id="notes" rows="2" placeholder="Any special need or comment..."></textarea></div>
+      </div>
+
+      <button type="submit" class="submit-btn"> Submit Registration →</button>
+    </form>
+  </div>
+</div>
+
+<div id="toastMsg" class="toast-msg">✓ Form submitted</div>
+
+<script>
+  // ============================================================
+  // REPLACE THIS WITH YOUR ACTUAL APPS SCRIPT URL
+  // ============================================================
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwSFmlAwWd1ZiJXaqrFWVsoGBrcxLrQ0qPqhyQPdCWRkrspMzcQkgYvGAm3Tck2CjCN/exec";
+
+  // Complete Uganda Districts Database with ALL sub-counties
+  const ugandaDistricts = [
+    "Lira", "Kole", "Alebtong", "Dokolo", "Apac", "Kwania", "Otuke", "Oyam",
+    "Gulu", "Kitgum", "Pader", "Agago", "Lamwo", "Nwoya", "Omoro", "Amuru",
+    "Mbale", "Jinja", "Kampala", "Wakiso", "Mukono", "Masaka", "Mbarara", "Kabale",
+    "Bushenyi", "Fort Portal", "Arua", "Nebbi", "Zombo", "Yumbe", "Adjumani", "Moyo",
+    "Soroti", "Kumi", "Bukedea", "Tororo", "Busia", "Bugiri", "Iganga", "Mayuge"
+  ];
+  
+  // Complete sub-county mapping for ALL districts
+  const subCountyMap = {
+    // Lango Sub-region (Northern Uganda)
+    "Lira": ["Lira City West", "Lira City East", "Barr", "Ogur", "Agali", "Amach", "Aromo", "Aputi", "Iwal", "Ngetta", "Aboke"],
+    "Kole": ["Kole Town Council", "Aboke", "Alito", "Ayer", "Bala", "Okwerodot", "Aputi", "Akalo"],
+    "Alebtong": ["Alebtong Town Council", "Aloi", "Amugu", "Apala", "Arule", "Omoro", "Abia", "Adwir", "Akura"],
+    "Dokolo": ["Dokolo Town", "Agwata", "Okwang", "Kangai", "Apie", "Adok", "Alero", "Amwoma"],
+    "Apac": ["Apac Town", "Aduku", "Akokoro", "Chegere", "Ibuje", "Maruzi", "Chawente", "Teso"],
+    "Kwania": ["Kwania Town", "Nambieso", "Aduku", "Angwetangtang", "Alenga", "Abei", "Akabon"],
+    "Otuke": ["Otuke Town", "Okwang", "Orum", "Adwari", "Alango", "Ogor", "Akolodong"],
+    "Oyam": ["Oyam Town", "Kamdini", "Loro", "Minakulu", "Myene", "Aber", "Iceme", "Ngai", "Acaba"],
+    
+    // Acholi Sub-region
+    "Gulu": ["Gulu City", "Layibi", "Paicho", "Palaro", "Patiko", "Awach", "Bardege", "Lacor", "Omoro", "Unyama"],
+    "Kitgum": ["Kitgum Town", "Madi Opei", "Orom", "Labongo Akwang", "Namokora", "Lira Kato", "Agoro"],
+    "Pader": ["Pader Town", "Atanga", "Acholi Bur", "Pajule", "Laguti", "Lapul", "Puranga"],
+    "Agago": ["Agago Town", "Arum", "Lokole", "Adilang", "Omiya Pachwa", "Patongo", "Kalongo"],
+    "Lamwo": ["Lamwo Town", "Palabek", "Padibe", "Lokung", "Madi Opei", "Agoro"],
+    "Nwoya": ["Nwoya Town", "Anaka", "Alero", "Purongo", "Got Apwoyo", "Koch Goma"],
+    "Omoro": ["Omoro Town", "Lalogi", "Odek", "Palaro", "Koro", "Bobi"],
+    "Amuru": ["Amuru Town", "Pabo", "Atiak", "Elegu", "Lakang", "Guru Guru"],
+    
+    // Eastern Uganda
+    "Mbale": ["Mbale City", "Bungokho", "Busiu", "Lukhonje", "Namatala", "Wanale", "Bukonde", "Bumasikye"],
+    "Jinja": ["Jinja City", "Buwenge", "Kakira", "Mpumudde", "Njeru", "Kimaka", "Walukuba", "Masese"],
+    "Soroti": ["Soroti City", "Arapai", "Gweri", "Katakwi", "Tubur", "Kamuda", "Asuret"],
+    "Kumi": ["Kumi Town", "Atutur", "Kanapa", "Kanyum", "Mukongoro", "Ngora", "Ongino"],
+    "Bukedea": ["Bukedea Town", "Kachumbala", "Kolir", "Malera", "Mukura", "Nyero"],
+    "Tororo": ["Tororo Town", "Malaba", "Osukuru", "Kwapa", "Molo", "Nagongera"],
+    "Busia": ["Busia Town", "Buteba", "Lumino", "Masafu", "Nambale", "Sikuda"],
+    "Bugiri": ["Bugiri Town", "Buwunga", "Irente", "Muterere", "Nambele", "Nankoma"],
+    "Iganga": ["Iganga Town", "Bulamagi", "Nakalama", "Namungalwe", "Nambale", "Nawanyago"],
+    "Mayuge": ["Mayuge Town", "Baitambogwe", "Bukatube", "Imanyiro", "Kigandalo", "Malongo"],
+    
+    // Central Uganda (Kampala & surrounding)
+    "Kampala": ["Kampala Central", "Kawempe", "Makindye", "Nakawa", "Rubaga", "Lubaga", "Muyenga", "Najjanankumbi", "Ntinda", "Kyambogo"],
+    "Wakiso": ["Entebbe", "Nansana", "Kira", "Kyengera", "Kakiri", "Masulita", "Kasanje", "Wakiso Town", "Busiro", "Katabi"],
+    "Mukono": ["Mukono Town", "Goma", "Kasawo", "Kyetume", "Mpunge", "Nama", "Seeta", "Nakifuma"],
+    "Masaka": ["Masaka City", "Bukakata", "Kalisizo", "Kyesiga", "Mukungwe", "Nyendo", "Villa Maria"],
+    
+    // Western Uganda
+    "Mbarara": ["Mbarara City", "Kakoba", "Kamukuzi", "Nyamitanga", "Rwebishuri", "Bwizibwera", "Rugando"],
+    "Kabale": ["Kabale Town", "Buhara", "Kamuganguzi", "Kashambya", "Kitumba", "Maziba", "Rubaya"],
+    "Bushenyi": ["Bushenyi Town", "Ishaka", "Kakanju", "Kyangyenyi", "Mitooma", "Ruhumuro"],
+    "Fort Portal": ["Fort Portal City", "Bukuuku", "Busoro", "Kibiito", "Kisomoro", "Mugusu", "Nyantungo"],
+    
+    // West Nile Sub-region
+    "Arua": ["Arua City", "Ayivu", "Madi-Okollo", "Rhino Camp", "Terego", "Vurra", "Logiri", "Oli"],
+    "Nebbi": ["Nebbi Town", "Akuru", "Alangi", "Erussi", "Nyaravur", "Parombo", "Panyimur"],
+    "Zombo": ["Zombo Town", "Abanga", "Atyak", "Kango", "Nyapea", "Paidha", "Zeu"],
+    "Yumbe": ["Yumbe Town", "Apo", "Aringa", "Draju", "Kuru", "Lodonga", "Moyo"],
+    "Adjumani": ["Adjumani Town", "Dzaipi", "Itirikwa", "Moyo", "Ofua", "Pakele", "Ukusigonyi"],
+    "Moyo": ["Moyo Town", "Dufile", "Itula", "Laropi", "Metu", "Moyo", "Ugum"]
+  };
+  
+  const ugandaTribes = [
+    "Langi", "Acholi", "Iteso", "Baganda", "Banyankole", "Bakiga", "Lugbara", "Alur",
+    "Jonam", "Kumam", "Karimojong", "Sabiny", "Basoga", "Batoro", "Banyoro", "Bagisu",
+    "Madi", "Kakwa", "Sebei", "Bafumbira", "Bakonjo", "Bamba", "Other"
+  ];
+
+  // Populate dropdowns
+  const districtSelect = document.getElementById('districtOrigin');
+  const subCountySelect = document.getElementById('subCountyTown');
+  const tribeSelect = document.getElementById('tribe');
+  
+  ugandaDistricts.forEach(dist => {
+    const option = document.createElement('option');
+    option.value = dist;
+    option.textContent = dist;
+    districtSelect.appendChild(option);
+  });
+  
+  ugandaTribes.forEach(tribe => {
+    const opt = document.createElement('option');
+    opt.value = tribe;
+    opt.textContent = tribe;
+    tribeSelect.appendChild(opt);
+  });
+  
+  districtSelect.addEventListener('change', function() {
+    const selectedDist = this.value;
+    subCountySelect.innerHTML = '<option value="">-- Select Sub-County/Town --</option>';
+    if (selectedDist && subCountyMap[selectedDist]) {
+      subCountyMap[selectedDist].forEach(town => {
+        const opt = document.createElement('option');
+        opt.value = town;
+        opt.textContent = town;
+        subCountySelect.appendChild(opt);
+      });
+    } else if (selectedDist) {
+      // If district exists but no sub-counties mapped, provide a helpful message
+      const msgOpt = document.createElement('option');
+      msgOpt.value = "";
+      msgOpt.textContent = "-- Sub-counties coming soon --";
+      msgOpt.disabled = true;
+      subCountySelect.appendChild(msgOpt);
+    }
+    const otherOpt = document.createElement('option');
+    otherOpt.value = "Other";
+    otherOpt.textContent = "Other (please specify in notes)";
+    subCountySelect.appendChild(otherOpt);
+  });
+  
+  // Form Logic
+  const maritalSelect = document.getElementById('marital');
+  const spouseSection = document.getElementById('spouseSection');
+  const form = document.getElementById('registrationForm');
+  const progressBar = document.getElementById('formProgressBar');
+  const stepBadges = document.querySelectorAll('.step-badge');
+  const sections = document.querySelectorAll('.form-section');
+
+  function toggleSpouse() {
+    if (maritalSelect.value === 'Married') spouseSection.classList.remove('hidden');
+    else { spouseSection.classList.add('hidden'); document.getElementById('spouse').value = ''; }
+  }
+  maritalSelect.addEventListener('change', toggleSpouse);
+  toggleSpouse();
+
+  function getCheckedValues(name) {
+    return Array.from(document.querySelectorAll(`input[name="${name}"]:checked`)).map(cb => cb.value).join(', ');
+  }
+  function getRadioValue(name) {
+    let selected = document.querySelector(`input[name="${name}"]:checked`);
+    return selected ? selected.value : '';
+  }
+
+  function updateProgress() {
+    let filledCount = 0;
+    sections.forEach(section => {
+      let inputs = section.querySelectorAll('input:not([type="checkbox"]):not([type="radio"]), select, textarea');
+      let hasValue = false;
+      for (let inp of inputs) {
+        if (inp.value && inp.value.trim() !== '') { hasValue = true; break; }
+      }
+      let anyChecked = section.querySelectorAll('input[type="checkbox"]:checked, input[type="radio"]:checked').length > 0;
+      if (anyChecked) hasValue = true;
+      if (section.querySelector('#spouse') && !spouseSection.classList.contains('hidden') && document.getElementById('spouse').value.trim() !== '') hasValue = true;
+      if (hasValue) filledCount++;
+    });
+    let percent = (filledCount / 5) * 100;
+    progressBar.style.width = `${percent}%`;
+    
+    if (percent >= 50) {
+      progressBar.classList.add('green');
+    } else {
+      progressBar.classList.remove('green');
+    }
+    
+    stepBadges.forEach((badge, idx) => {
+      if (idx < filledCount) badge.classList.add('active-step');
+      else badge.classList.remove('active-step');
+    });
+  }
+
+  const allFields = document.querySelectorAll('input, select, textarea');
+  allFields.forEach(el => el.addEventListener('input', updateProgress));
+  document.querySelectorAll('input[type="checkbox"], input[type="radio"]').forEach(cb => cb.addEventListener('change', updateProgress));
+  updateProgress();
+
+  function showToast(message, isError = false) {
+    const toast = document.getElementById('toastMsg');
+    toast.textContent = isError ? `⚠️ ${message}` : `✓ ${message}`;
+    toast.style.background = isError ? '#b91c1c' : '#1e5f4a';
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 4000);
+  }
+
+  form.addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const fullNameField = document.getElementById('fullName');
+    const districtOriginVal = document.getElementById('districtOrigin').value;
+    
+    if (!fullNameField.value.trim()) {
+      showToast("Please enter full name", true);
+      fullNameField.focus();
+      return;
+    }
+    if (!districtOriginVal) {
+      showToast("Please select District of Origin", true);
+      districtSelect.focus();
+      return;
+    }
+
+    const formData = {
+      fullName: fullNameField.value.trim(),
+      gender: document.getElementById('gender').value,
+      dob: document.getElementById('dob').value,
+      phone: document.getElementById('phone').value,
+      altPhone: document.getElementById('altPhone').value,
+      email: document.getElementById('email').value,
+      residence: document.getElementById('residence').value,
+      districtOrigin: districtOriginVal,
+      subCountyTown: document.getElementById('subCountyTown').value,
+      tribe: document.getElementById('tribe').value,
+      marital: maritalSelect.value,
+      spouse: document.getElementById('spouse').value,
+      household: document.getElementById('household').value,
+      baptized: getRadioValue('baptized'),
+      motherChurch: getRadioValue('mother'),
+      formerChurch: document.getElementById('former').value,
+      occupation: document.getElementById('occupation').value,
+      workplace: document.getElementById('workplace').value,
+      servicesNeeded: getCheckedValues('services'),
+      ministryInterest: getCheckedValues('ministry'),
+      notes: document.getElementById('notes').value,
+      timestamp: new Date().toISOString()
+    };
+
+    const submitBtn = document.querySelector('.submit-btn');
+    const originalText = submitBtn.textContent;
+    submitBtn.textContent = 'Submitting...';
+    submitBtn.disabled = true;
+
+    try {
+      await fetch(SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData)
+      });
+      
+      showToast("Registration saved! God bless you.", false);
+      form.reset();
+      toggleSpouse();
+      document.querySelectorAll('input[type="radio"], input[type="checkbox"]').forEach(r => r.checked = false);
+      districtSelect.value = "";
+      subCountySelect.innerHTML = '<option value="">-- First select district --</option>';
+      tribeSelect.value = "";
+      updateProgress();
+      
+    } catch (err) {
+      console.error(err);
+      showToast("Network error. Please check your connection and try again.", true);
+    } finally {
+      submitBtn.textContent = originalText;
+      submitBtn.disabled = false;
+    }
+  });
+
+  stepBadges.forEach((badge, idx) => {
+    badge.addEventListener('click', () => {
+      const targetSection = document.querySelector(`.form-section[data-section="${idx}"]`);
+      if (targetSection) {
+        targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        targetSection.style.border = '1px solid #e6a017';
+        setTimeout(() => { targetSection.style.border = ''; }, 600);
+      }
+    });
+  });
+</script>
+</body>
+</html>
